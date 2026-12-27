@@ -4,7 +4,7 @@ require 'rails_helper'
 
 # EVO-2070 RBAC catalog hygiene (+ EVO-2072 agents→ai_agents consolidation).
 # Two guarantees are locked here:
-#   1) the trimmed catalog holds exactly 332 permission keys across 51 resources.
+#   1) the trimmed catalog holds exactly 339 permission keys across 52 resources.
 #      277 came from the EVO-2070 hygiene pass, plus the 4 granular actions of
 #      the integration credential vault (EVO-2250) = 281, plus pipeline_items.update
 #      (the dedicated pipeline-card write key — CRM-178) = 282; EVO-2127 then adds
@@ -26,12 +26,19 @@ require 'rails_helper'
 RSpec.describe ResourceActionsConfig do
   describe 'catalog size after hygiene' do
     # 332 -> 333: CRM-210 added users.reset_password (standalone, no coarse write).
-    it 'exposes exactly 333 permission keys' do
-      expect(described_class.all_permission_keys.size).to eq(333)
+    # Knowledge adds five granular actions and the generated coarse write.
+    it 'exposes the six knowledge keys, including review and publication' do
+      expect(described_class.all_permission_keys.grep(/\Aai_knowledge\./)).to match_array(
+        %w[ai_knowledge.read ai_knowledge.create ai_knowledge.update ai_knowledge.delete ai_knowledge.publish ai_knowledge.write]
+      )
     end
 
-    it 'exposes exactly 51 resources' do
-      expect(described_class.all_resources.size).to eq(51)
+    it 'exposes exactly 339 permission keys' do
+      expect(described_class.all_permission_keys.size).to eq(339)
+    end
+
+    it 'exposes exactly 52 resources' do
+      expect(described_class.all_resources.size).to eq(52)
     end
 
     it 'adds a manageable, non-system coarse write to resources with a granular write (EVO-2127)' do
