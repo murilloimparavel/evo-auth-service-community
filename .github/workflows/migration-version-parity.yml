@@ -14,7 +14,7 @@ name: Migration version parity
 
 on:
   pull_request:
-    branches: [main, develop]
+    branches: [main, develop, codex/sofia-auth-revoke]
   push:
     branches: [main, develop]
 

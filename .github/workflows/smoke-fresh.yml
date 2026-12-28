@@ -5,6 +5,8 @@ on:
   pull_request:
     paths:
       - "Dockerfile"
+      - "Gemfile"
+      - "Gemfile.lock"
       # The image entrypoint is docker-entrypoint.sh; bin/docker-entrypoint is
       # deleted by the Dockerfile, so watching it triggered on nothing.
       - "docker-entrypoint.sh"
