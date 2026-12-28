@@ -14,7 +14,7 @@ name: Migration version parity
 
 on:
   pull_request:
-    branches: [main, develop]
+    branches: [main, develop, codex/ai-knowledge-auth]
   push:
     branches: [main, develop]
 
