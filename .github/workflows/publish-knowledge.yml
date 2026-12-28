@@ -1,7 +1,7 @@
 name: Publish isolated knowledge image
 on:
   pull_request:
-    branches: [main]
+    branches: [main, codex/ai-knowledge-auth]
 permissions:
   contents: read
   packages: write
