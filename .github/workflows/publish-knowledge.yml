@@ -1,7 +1,7 @@
 name: Publish isolated knowledge image
 on:
   pull_request:
-    branches: [main]
+    branches: [main, codex/sofia-auth-revoke]
 permissions:
   contents: read
   packages: write
@@ -18,9 +18,18 @@ jobs:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/build-push-action@v6
+      - id: build
+        uses: docker/build-push-action@v6
         with:
           context: .
-          file: Dockerfile.knowledge
+          file: Dockerfile
+          build-args: RAILS_ENV=production
           push: true
           tags: ghcr.io/murilloimparavel/evo-auth-knowledge-release:sha-${{ github.event.pull_request.head.sha }}
+      - name: Scan immutable Auth image
+        uses: aquasecurity/trivy-action@38b337fff0a2f984d5be173c99e3f633438167ec
+        with:
+          image-ref: ghcr.io/murilloimparavel/evo-auth-knowledge-release@${{ steps.build.outputs.digest }}
+          severity: CRITICAL,HIGH
+          exit-code: '1'
+          ignore-unfixed: false
