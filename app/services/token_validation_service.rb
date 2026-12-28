@@ -153,9 +153,7 @@ class TokenValidationService
   end
 
   def validate_bearer_token
-    @token = Doorkeeper::AccessToken.by_token(@used_token)
-    raise InvalidToken, "Invalid bearer token" unless @token
-    raise ExpiredToken, "Token has expired" if @token.expired?
+    verify_token_not_revoked!
 
     user = User.find(@token.resource_owner_id)
 
